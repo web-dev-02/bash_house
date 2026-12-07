@@ -86,8 +86,9 @@
     .special{display:flex;align-items:center;gap:14px;border-radius:16px;padding:15px 20px 15px 16px;text-align:left;background:#211b18d9;border:1px solid #ffffff30;backdrop-filter:blur(16px);line-height:1.45}
     .special:hover{border-color:#ffb342aa}
     .special>.icon{width:34px;height:34px;color:var(--gold);stroke-width:1.5}
-    .special small{color:#ffc56e;font-size:.8rem;font-weight:700;display:block;margin-bottom:3px}
-    .special b{font-size:1rem;letter-spacing:-.025em}
+    .special>span{display:grid;gap:6px;line-height:1.35}
+    .special small{color:#ffc56e;font-size:.8rem;font-weight:700}
+    .special b{font-size:1rem;letter-spacing:-.02em;white-space:nowrap}
     .section{padding-block:clamp(64px,6vw,94px)}
     .shade{background:#16181b;border-block:1px solid #ffffff0b}
     #rates{padding-top:clamp(48px,4vw,70px)}
@@ -151,6 +152,7 @@
     .total{align-items:center;font-weight:700;color:var(--text)}
     .total b{font-size:clamp(1.45rem,2vw,2rem);color:var(--gold);letter-spacing:-.04em}
     .summary-card .btn{width:100%;margin-top:22px}
+    #mobile-total{display:none}
     .notice{color:#ffca81;margin-top:12px;font-size:.9rem}
     label{display:block;font-size:.94rem;font-weight:700}
     input,textarea,select{display:block;margin-top:7px;width:100%;min-width:0;min-height:48px;padding:12px 14px;background:#101214;border:1px solid #414347;border-radius:11px;font-size:1rem;font-weight:500;line-height:1.45}
@@ -162,6 +164,21 @@
     .feature-img,.image-pair{height:clamp(370px,32vw,510px)}
     .feature-img,.image-pair img,iframe{border-radius:var(--radius)}
     .feature-img{object-position:50% 59%}
+    .steam-programs .feature-img{height:100%;min-height:0;position:absolute;inset:0}
+    .steam-photo{position:relative;align-self:stretch}
+    #rituals{display:grid;gap:12px;margin:25px 0 18px}
+    .ritual{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid var(--line);background:var(--panel);padding:18px 20px;border-radius:16px}
+    .ritual h3{font-size:1.08rem;letter-spacing:-.02em;text-wrap:initial}
+    .ritual p{display:flex;align-items:center;gap:12px;margin-top:7px;font-size:.94rem;color:var(--muted)}
+    .ritual strong{color:var(--gold);font-size:1.09rem;white-space:nowrap}
+    .ritual strong:before{content:"";display:inline-block;height:13px;border-left:1px solid #ffffff38;margin-right:12px}
+    .ritual .btn{height:44px;padding:0 15px;font-size:.88rem;flex:none}
+    .ritual .badge{margin-bottom:9px;font-size:.76rem;padding:4px 10px}
+    .ritual.featured{border-color:#60503a;background:linear-gradient(115deg,#28231e,var(--panel))}
+    .calc-link{display:inline-block;font-size:.94rem;color:var(--gold);font-weight:700}
+    #steam-toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:45;width:max-content;max-width:92vw;padding:13px 19px;border-radius:14px;color:#bcf8df;background:#12362b;border:1px solid #43765f;box-shadow:0 8px 32px #0006;pointer-events:none;font-size:.94rem;font-weight:700;text-align:center}
+    #steam-toast:empty{display:none}
+    #steam-toast.above{top:calc(var(--header) + 12px);bottom:auto}
     .image-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-height:0}
     .image-pair img{min-width:0;min-height:0}
     .checklist{list-style:none;padding:0;margin-top:22px}
@@ -179,6 +196,14 @@
     .review time{display:block;font-size:.84rem;margin-top:3px}
     .review p{color:#d9d8d6;margin-top:18px}
     .review-link{font-weight:700;display:flex;align-items:center;gap:8px;border-bottom:1px solid #aa8141;padding-bottom:3px}
+    #faq{border-bottom:1px solid var(--line)}
+    #faq details{border-top:1px solid var(--line)}
+    #faq summary{display:flex;align-items:center;justify-content:space-between;gap:22px;list-style:none;cursor:pointer;font-size:clamp(1rem,1.4vw,1.2rem);font-weight:700;padding:22px 0;line-height:1.4}
+    #faq summary::-webkit-details-marker{display:none}
+    #faq summary:after{content:"";width:18px;height:18px;flex:none;background:linear-gradient(var(--gold),var(--gold)) center/100% 2px no-repeat,linear-gradient(var(--gold),var(--gold)) center/2px 100% no-repeat}
+    #faq details[open] summary:after{background-size:100% 2px,0 0}
+    #faq summary:hover,#faq details[open] summary{color:var(--gold)}
+    #faq details p{max-width:76ch;color:#d1d1d0;padding:0 32px 24px 0}
     .contact h2{margin-bottom:25px}
     .contact p{margin:12px 0 22px;color:#c5c5c4;max-width:46ch}
     .contact .phone{font-size:1.45rem}
@@ -263,6 +288,11 @@
       .info .icon{width:19px}
       .gallery{gap:9px}
     }
+    @media(min-width:821px) and (max-width:1099px){
+      .steam-programs{grid-template-columns: .8fr 1.2fr;gap:28px}
+      .ritual{padding:16px;gap:10px}
+      .ritual .btn{font-size:.82rem;padding-inline:10px}
+    }
     @media(max-width:820px){
       .wrap{width:90%}
       .intro,.rates,.calc,.features,.contact{grid-template-columns:1fr}
@@ -285,6 +315,7 @@
       .feature-img,.image-pair{height:360px}
       .features+.features{margin-top:60px}
       .features .feature-img{order:2}
+      .steam-photo{height:320px;order:2}
       .top .btn{font-size:.84rem;padding:0 12px}
       .call{margin-right:0}.call .address,.top .btn .icon,.top .brand small{display:none}
       .top .phone{font-size:.9rem}
@@ -292,6 +323,15 @@
       .messengers{gap:10px}
     }
     @media(max-width:639px){
+      html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+      #mobile-total{position:fixed;inset:auto 0 0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 5% calc(12px + env(safe-area-inset-bottom));background:#151719fa;backdrop-filter:blur(14px);border-top:1px solid #57432c;box-shadow:0 -8px 24px #0004}
+      body:has(dialog[open],.mobile-nav:not([hidden])) #mobile-total{display:none}
+      #mobile-price{display:block;font-size:1.35rem;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+      #mobile-gift{display:block;color:var(--mint);background:#12362b;border-radius:6px;margin-top:4px;padding:3px 7px;font-size:.76rem;font-weight:700;line-height:1.3;width:fit-content}
+      #mobile-total .btn{flex:none;width:auto;font-size:.9rem;padding-inline:16px}
+      .ritual{flex-direction:column;align-items:stretch}
+      .ritual .btn{height:52px}
+      .steam-photo{height:260px}
       :root{--header:68px;--radius:18px}
       .top.wrap{width:94%;gap:6px}.top .brand{gap:5px}.top .mark{width:35px;height:40px}
       .call .phone{font-size:0;gap:0;justify-content:center;width:32px;height:42px}
@@ -313,7 +353,7 @@
       .photo-tools{inset:auto 12px 12px;gap:8px}
       .special{padding:10px 13px;line-height:1.3;border-radius:13px}
       .special>.icon{display:none}.special small{font-size:.69rem}.special b{font-size:.81rem;display:block}
-      .special b span{white-space:nowrap}
+      .special>span{gap:5px}
       .photo-nav{gap:5px}.hero .circle{width:37px;height:37px}
       .section,#rates{padding-block:46px}
       .heading{margin-bottom:24px;gap:14px}
@@ -342,6 +382,13 @@
       #caption{max-width:64%;bottom:24px;font-size:.84rem}
       footer .wrap{flex-direction:column;text-align:center}
     }
+    @media(max-width:469px){
+      .photo-tools{inset:13px 12px 12px;pointer-events:none}
+      .photo-tools button{pointer-events:auto}
+      .photo-nav{position:absolute;top:0;left:0}
+      .special{padding:12px 14px}
+      .special b{font-size:clamp(.75rem,3.55vw,.94rem)}
+    }
     @media(max-width:419px){
       .top.wrap{width:94%;gap:4px}
       .top .brand b{font-size:1.06rem}.top .mark{width:30px}
@@ -354,6 +401,10 @@
       .summary-card .btn .icon{display:none}
     }
     @media(max-width:389px){
+      #mobile-total{padding-inline:3%;gap:6px}
+      #mobile-total .btn{font-size:.82rem;padding-inline:10px}
+      #mobile-gift{font-size:.7rem;padding-inline:5px}
+      #mobile-price{font-size:1.18rem}
       .meta,.info{gap:6px}.meta .rule,.info .rule{display:none}
       .meta,.info{justify-content:space-between}
       .meta{font-size:.68rem}.info{font-size:.77rem}
@@ -430,7 +481,7 @@
           <div class="photo-tools">
             <button class="special" data-plan="romantic">
               <svg class="icon"><use href="#heart"/></svg>
-              <span><small>Спецпредложение в будни</small><b>Романтик для двоих <span>— 12 900 ₽</span></b></span>
+              <span><small>Спецпредложение в будни</small><b>«Романтик для двоих» — 12 900 ₽</b></span>
             </button>
             <div class="photo-nav">
               <button class="circle" data-slide="-1" aria-label="Предыдущее фото"><svg class="icon"><use href="#left"/></svg></button>
@@ -531,14 +582,18 @@
       </div>
     </section>
 
+    <aside id="mobile-total" class="sm:hidden fixed bottom-0 inset-x-0 z-40" aria-label="Итого за отдых" hidden>
+      <div><strong id="mobile-price"></strong><span id="mobile-gift" hidden></span></div>
+      <button type="button" class="btn primary" data-book>Перенести в заявку</button>
+    </aside>
     <section id="steam" class="section wrap">
-      <div class="features">
-        <img class="feature-img" loading="lazy" data-media="sauna" alt="Полки из светлого дерева в парной Bash_house">
+      <div class="features steam-programs">
+        <div class="steam-photo"><img class="feature-img" loading="lazy" data-media="sauna" alt="Полки из светлого дерева в парной Bash_house"></div>
         <div>
           <div class="kicker">Баня на дровах</div>
           <h2>Парение с пар-мастером</h2>
-          <dl id="rituals"></dl>
-          <a class="btn outline" href="#extras">Выбрать парение</a>
+          <div id="rituals"></div>
+          <a class="calc-link underline" href="#extras">Перейти к расчёту</a>
         </div>
       </div>
       <div id="house" class="features">
@@ -588,6 +643,25 @@
         </div>
       </div>
     </section>
+    <section id="faq" class="section wrap" aria-labelledby="faq-title">
+      <div class="heading"><h2 id="faq-title">Частые вопросы гостей</h2></div>
+      <details name="guest-faq">
+        <summary>Когда вернут залог?</summary>
+        <p>Мы возвращаем залог в течение 2 часов после выезда. При почасовой аренде залог составляет 5 000 ₽, при посуточной — 10 000 ₽. Он оплачивается отдельно.</p>
+      </details>
+      <details name="guest-faq">
+        <summary>Можно ли привезти свою еду и напитки?</summary>
+        <p>Да, берите с собой любимые продукты и напитки. В доме есть кухня с посудой и техникой, а во дворе — мангальная зона. Уголь можно добавить в расчёт за 300 ₽.</p>
+      </details>
+      <details name="guest-faq">
+        <summary>Как рассчитывается доплата, если нас больше шести?</summary>
+        <p>При почасовой аренде за каждого гостя сверх шести доплата составляет 1 500 ₽ за весь отдых. Для семи гостей это 1 500 ₽, для восьми — 3 000 ₽. Если вас больше восьми, заранее согласуйте размещение с администратором.</p>
+      </details>
+      <details name="guest-faq">
+        <summary>Есть ли парковка и как добраться до дома?</summary>
+        <p>У дома есть парковка. Наш адрес — г. Уфа, ул. Ижевская, 1А. Если едете на общественном транспорте, выходите на остановке «Некрасова». Рядом находится Orange Fitness. <a class="gold underline" href="#contacts">Посмотреть на карте</a></p>
+      </details>
+    </section>
     <section id="contacts" class="section wrap contact">
       <div>
         <div class="kicker">Контакты</div>
@@ -608,6 +682,7 @@
     </div>
   </footer>
 
+  <div id="steam-toast" role="status" aria-live="polite" aria-atomic="true"></div>
   <dialog id="romance" class="p-6 sm:p-8" aria-labelledby="romance-title">
     <div class="modal-head"><h2 id="romance-title">Романтик для двоих</h2><button class="circle close" aria-label="Закрыть"><svg class="icon"><use href="#close"/></svg></button></div>
     <p><b class="offer-price">12 900 ₽</b> <del>15 000 ₽</del> за двоих на сутки с воскресенья по четверг.</p>
@@ -785,10 +860,32 @@
     addStepper('#daily-fields','days','Оплачиваемые сутки','Заезд в 14:00, выезд в 12:00',1);
     addStepper('#daily-fields','adults','Взрослые','До 6 человек',1,6);
     addStepper('#daily-fields','children','Дети','До 2 детей',0,2);
-    services.forEach(([key,title,price,description],i) => {
+    let toastTimer;
+    function addProgram(key, title, button) {
+      rental[key]++;
+      refresh();
+      const toast = $('#steam-toast');
+      toast.classList.toggle('above', button.getBoundingClientRect().bottom > innerHeight - 110);
+      toast.textContent = `Добавлено в расчёт: ${title} × ${rental[key]}`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.textContent = ''; }, 3200);
+    }
+    services.forEach(([key,title,price,description]) => {
       const unit = ['broom','towel'].includes(key) ? ' / шт.' : '';
       addStepper('#extras', key, title, (description ? description+' · ' : '') + money(price)+unit);
-      if (i < 3) $('#rituals').insertAdjacentHTML('beforeend', `<div><dt>${title}</dt><dd>${money(price)}</dd></div>`);
+      if (!key.startsWith('steam')) return;
+      const [name, duration] = title.slice(0,-1).split(' (');
+      const featured = key === 'steam30';
+      const card = document.createElement('article');
+      card.className = featured ? 'ritual featured' : 'ritual';
+      card.innerHTML = `<div>
+          ${featured ? '<span class="badge">Хит по отзывам</span>' : ''}
+          <h3>${name}</h3>
+          <p>${duration} <strong>${money(price)}</strong></p>
+        </div>
+        <button type="button" class="btn outline" aria-label="Добавить в расчёт: ${title}">+ Добавить в расчёт</button>`;
+      card.querySelector('button').addEventListener('click', e => addProgram(key, title, e.currentTarget));
+      $('#rituals').append(card);
     });
     function calculate(s) {
       const hourly = s.mode === 'hourly', romantic = !hourly && s.tariff === 'romantic';
@@ -814,7 +911,7 @@
       const duration = 'Всего: '+(qty + Number(bonus))+' '+unit;
       const deposit = money(hourly ? 5000 : 10000);
       const note = hourly && s.guests > 8 ? 'Нужно согласовать размещение более 8 гостей.' : '';
-      return {hourly,romantic,title,people,rows,promo,duration,deposit,note,total};
+      return {hourly,romantic,title,people,rows,promo,bonus,duration,deposit,note,total};
     }
     const depositNote = 'Оплачивается отдельно и возвращается в течение 2 часов после выезда.';
     function summaryHTML(c) {
@@ -836,6 +933,9 @@
       $('#capacity').hidden = !c.note;
       $('#promo').hidden = !c.promo;
       $('#promo span').textContent = c.promo;
+      $('#mobile-price').textContent = money(c.total);
+      $('#mobile-gift').hidden = !c.bonus;
+      $('#mobile-gift').textContent = c.bonus ? (c.hourly ? '+1 час в подарок' : '+1 сутки в подарок') : '';
       $('#summary').innerHTML = $('.booking-summary').innerHTML = summaryHTML(c);
     }
     on('[data-mode]', e => { rental.mode = e.currentTarget.dataset.mode; refresh(); });
@@ -853,6 +953,22 @@
       $('#calculator').scrollIntoView();
     });
     refresh();
+
+    const mobileTotal = $('#mobile-total');
+    const calcSection = $('#calculator');
+    const inlineBooking = $('.summary-card [data-book]');
+    const mobileScreen = matchMedia('(max-width:639px)');
+    // После появления основной кнопки расчёта закреплённая панель ей уступает место.
+    function syncMobileTotal() {
+      const show = mobileScreen.matches &&
+        calcSection.getBoundingClientRect().top < innerHeight - 100 &&
+        inlineBooking.getBoundingClientRect().bottom > innerHeight - 10;
+      if (mobileTotal.hidden === show) mobileTotal.hidden = !show;
+    }
+    window.addEventListener('scroll', syncMobileTotal, {passive:true});
+    window.addEventListener('resize', syncMobileTotal);
+    new ResizeObserver(syncMobileTotal).observe(calcSection);
+    syncMobileTotal();
 
     const booking = $('#booking'), form = $('#request'), fields = form.elements;
     const statusBox = $('#copy-status'), manual = $('#manual');
